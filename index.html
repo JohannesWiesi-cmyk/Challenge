@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winterchallenge</title>
+<meta name="theme-color" content="#0f1e33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--frost:#e9eff4;--ink:#0f1e33;--paper:#fff;--alp:#2b6cb0;--jersey:#f2c230;--slate:#5a6a7e;--line:#d3dce5;--ok:#1f8a5b;--r:14px}
+:root{color-scheme:light;--frost:#e9eff4;--ink:#0f1e33;--hd:#0f1e33;--inp:#f8fafc;--paper:#fff;--alp:#2b6cb0;--jersey:#f2c230;--slate:#5a6a7e;--line:#d3dce5;--ok:#1f8a5b;--r:14px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--frost);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3,.brand,.pos,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0}
 .wrap{max-width:960px;margin:0 auto;padding:0 18px}
-.top{background:var(--ink);color:#fff;padding-bottom:26px}
+.top{background:var(--hd);color:#fff;padding-bottom:26px}
 .bar{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
 .brand{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
 .who{display:flex;align-items:center;gap:10px;font-size:.95rem}
@@ -29,10 +32,10 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 14px;font-weight:600}
 button:hover{border-color:var(--alp)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--alp);outline-offset:2px}
-.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.primary:hover{background:var(--alp);border-color:var(--alp)}
+.primary{background:var(--hd);color:#fff;border-color:var(--hd)}.primary:hover{background:var(--alp);border-color:var(--alp)}
 .ghost{background:transparent;color:#fff;border-color:#47597a}.ghost:hover{border-color:var(--jersey)}
 label{display:block;color:var(--slate);font-size:.95rem;margin-top:12px}
-input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}
+input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--inp)}
 .auth{max-width:440px;margin:0 auto 16px}
 .seg{display:flex;gap:4px;background:var(--frost);padding:4px;border-radius:12px;margin:14px 0 4px}
 .seg button{flex:1;border:0;background:transparent}.seg button.on{background:var(--paper);box-shadow:0 1px 3px #0f1e3322}
@@ -40,7 +43,7 @@ input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid
 .status{min-height:1.5em;margin-top:10px;color:var(--slate);font-size:.95rem;overflow-wrap:anywhere}
 .notice{font-size:.92rem;color:var(--slate)}
 .tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto}
-.tab{border-radius:999px;white-space:nowrap}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab{border-radius:999px;white-space:nowrap}.tab.on{background:var(--hd);color:#fff;border-color:var(--hd)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
 .stat{background:var(--frost);border-radius:12px;padding:12px 14px}
 .stat .num{font-size:2rem;font-weight:700;display:block}.stat span.l{font-size:.88rem;color:var(--slate)}
@@ -66,19 +69,45 @@ svg rect{fill:var(--alp)}svg rect.cur{fill:var(--ink)}svg rect.fut{fill:var(--li
 svg .tl{stroke:var(--jersey);stroke-width:2.5;stroke-dasharray:6 5}svg text{font-size:11px;fill:var(--slate)}
 .acts{list-style:none;margin:6px 0 0;padding:0}.acts li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
 .acts li span:first-child{color:var(--slate);min-width:52px}.acts li span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fstate{border-left:6px solid var(--alp);background:var(--frost);border-radius:12px;padding:12px 16px;margin:8px 0 12px}
+.fstate b{font:700 1.9rem/1.1 "Barlow Condensed",sans-serif;display:block}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:.88rem;color:var(--slate);margin:0 0 6px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bd{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--jersey);font-size:.8rem;margin-left:6px;font-style:normal}
+.tiers{display:flex;flex-wrap:wrap;gap:6px}
+.tier{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:6px 4px;border-radius:10px;background:var(--frost);font-size:.78rem;color:var(--slate);opacity:.55;filter:grayscale(1)}
+.tier i{font-style:normal;font-size:1.5rem;line-height:1.2}
+.tier.got{opacity:1;filter:none;background:#fdf3cf;color:var(--ink);font-weight:600}
+.medal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;background:radial-gradient(circle at 30% 25%,#fff6cf,var(--jersey));border:3px solid #fff;box-shadow:0 0 0 3px var(--jersey),0 6px 14px #0f1e3330;flex:none}
+.tierbox{display:flex;align-items:center;gap:16px}
+.ic{margin-left:6px;font-size:.85rem;font-style:normal;white-space:nowrap}
+.goal{margin:6px 0 8px}.goalh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.goalh b{font:700 1.5rem/1.1 "Barlow Condensed",sans-serif}
+.goalbar{position:relative;height:14px;border-radius:7px;background:var(--frost);margin:10px 0 30px}
+.goalbar>i{display:block;height:100%;border-radius:7px;background:var(--jersey)}
+.ms{position:absolute;top:-3px;width:2px;height:20px;background:var(--slate);opacity:.5}
+.ms small{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--slate);white-space:nowrap}
+.ms.end small{left:auto;right:0;transform:none}.ms.on{background:var(--ok);opacity:1}
+.rules{margin:12px 0 0;font-size:.95rem}.rules summary{cursor:pointer;font-weight:600}.rules ul{margin:8px 0 0;padding-left:20px}
+.gapbox{margin:14px 0 0}.gapbox.fstate{margin-top:14px}
+.tier.bd2{min-width:104px;max-width:128px;text-align:center;padding:8px 6px}.tier small{font-size:.7rem;font-weight:400;line-height:1.2;margin-top:2px}
 @media(max-width:560px){.rk{grid-template-columns:36px 1fr 52px;gap:10px}.rk .av,.rk .bar2{display:none}}
 @media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}}
+
+:root[data-theme=dark]{color-scheme:dark;--frost:#152033;--ink:#e8eef5;--hd:#0a1220;--inp:#152033;--paper:#1c2a3f;--line:#31435d;--slate:#9fb0c4;--alp:#5b9bdc}
+[data-theme=dark] .tasks .done{background:#163a2c}[data-theme=dark] .tier.got{background:#4a3f12}[data-theme=dark] .lead .pos{color:#0f1e33}
+.vsw{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.vsw button{border-radius:999px;padding:6px 12px;font-size:.9rem}.vsw button.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+details.acc{border-top:1px solid var(--line);margin-top:14px}details.acc>summary{cursor:pointer;font:700 1.35rem "Barlow Condensed",sans-serif;padding:12px 0}
+.rx{display:flex;gap:6px;margin:10px 0 0}.rx button{padding:4px 10px}.rx button.on{border-color:var(--jersey);background:var(--jersey);color:#0f1e33}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
     <div class="brand">Winterchallenge</div>
-    <div id="who" class="who hidden"><span id="whoName"></span><button id="logout" class="ghost">Abmelden</button></div>
+    <div id="who" class="who hidden"><button id="theme" class="ghost" title="Dunkelmodus umschalten" aria-label="Dunkelmodus umschalten">🌙</button><span id="whoName"></span><button id="logout" class="ghost">Abmelden</button></div>
   </div>
   <div class="wrap hero">
     <h1 id="heroTitle">Woche 1 von 15</h1>
-    <p>Gemeinsam durch den Winter: Punkte für Regelmäßigkeit, Belastung und Wochenaufgaben.</p>
+    <p>Gemeinsam durch den Winter: Punkte für Regelmäßigkeit, Belastung und Wochenaufgaben, dazu Bonus für Mehrleistung.</p>
     <div class="segs" id="segs" aria-hidden="true"></div>
   </div>
 </header>
@@ -114,13 +143,29 @@ svg .tl{stroke:var(--jersey);stroke-width:2.5;stroke-dasharray:6 5}svg text{font
     <section class="page" id="rank">
       <div class="card" id="board">
         <h2>Rangliste</h2>
-        <p class="muted">Alle Teilnehmenden, sortiert nach Einsatzpunkten (max. 100). Tippe auf einen Namen für Details.</p>
+        <p class="muted">Alle Teilnehmenden, sortiert nach Punkten. Jede Woche gibt bis zu 100 Grundpunkte, dazu kommen Bonuspunkte ohne Obergrenze. Tippe auf einen Namen für Details.</p>
+        <details class="rules"><summary>So werden Punkte vergeben</summary><ul>
+          <li><b>Grundpunkte (bis 100 pro Woche):</b> Trainingstage (bis 25), Belastung/TSS (bis 20), Trainingszeit (bis 15), Höhenmeter (bis 10), Wochenaufgaben (bis 15), Serie (bis 10), Steigerung zur Vorwoche (bis 5).</li>
+          <li><b>Bonus ohne Obergrenze:</b> +3 je 50 TSS über 250, +1 je 100 Höhenmeter über 800, +1 je 30 Minuten der längsten Ausfahrt über 90 Minuten. Ab dem doppelten Zielwert zählt der Bonus nur noch halb.</li>
+          <li><b>Wochensieger 👑:</b> Wer nach Wochenende die meisten Wochenpunkte hat, bekommt +10.</li>
+          <li><b>Wochenthema:</b> Jede Woche wechselt das Thema (Bergwoche, Ausdauerwoche, Belastungswoche). Der passende Bonus zählt dann doppelt.</li>
+          <li><b>Streak-Schutz:</b> Einmal pro Challenge darf eine Woche unter 3 Stunden bleiben, ohne dass die Serie reißt.</li>
+          <li><b>Einstieg:</b> Alle Fahrten seit Challenge-Start zählen, auch rückwirkend.</li></ul></details>
+        <div id="wtheme" class="fstate hidden" style="border-color:var(--jersey)"></div>
+        <div id="gap" class="fstate hidden"></div>
+        <div id="duel" class="fstate hidden"></div>
+        <div id="winner" class="fstate hidden" style="border-color:var(--jersey)"></div>
         <div class="stats">
           <div class="stat"><span class="num" id="teamHours">0 h</span><span class="l">gemeinsame Trainingszeit</span></div>
           <div class="stat"><span class="num" id="myScore">–</span><span class="l">deine Punkte</span></div>
           <div class="stat"><span class="num" id="cnt">0</span><span class="l">Teilnehmende</span></div>
         </div>
+        <h3 style="margin:18px 0 0">Teamziel</h3>
+        <div class="goal" id="goal"></div>
+        <div class="vsw" id="vsw" role="group" aria-label="Ansicht der Rangliste"></div>
         <ol class="board" id="rows"></ol>
+        <h3>Teams</h3><ul class="acts" id="teams"></ul>
+        <h3>Aktivität</h3><ul class="acts" id="feed"></ul>
       </div>
       <div class="card hidden" id="detail"></div>
     </section>
@@ -142,7 +187,10 @@ svg .tl{stroke:var(--jersey);stroke-width:2.5;stroke-dasharray:6 5}svg text{font
         <p class="muted">Athleten-ID und API-Schlüssel findest du in Intervals.icu unter Einstellungen, Entwicklereinstellungen.</p>
         <label>Athleten-ID<input id="athleteId" placeholder="z. B. i123456"></label>
         <label>API-Schlüssel<input id="apiKey" type="password" autocomplete="off"></label>
-        <p class="notice">Der Schlüssel bleibt nur im Arbeitsspeicher dieser Seite. Nach dem Neuladen gibst du ihn erneut ein. Teile ihn mit niemandem.</p>
+        <label>Gewicht in kg (optional, sonst aus Intervals.icu)<input id="weightKg" inputmode="decimal" placeholder="z. B. 72"></label>
+        <label>FTP in Watt (optional, sonst aus Intervals.icu oder grob geschätzt)<input id="ftpManual" inputmode="numeric" placeholder="z. B. 220"></label>
+        <label>Team (optional, gleicher Name = gleiches Team, ideal 3 bis 5 Leute)<input id="teamName" maxlength="24" placeholder="z. B. Bergziegen"></label>
+        <p class="notice">ID, Schlüssel, Gewicht und FTP werden nur in diesem Browser gespeichert und beim Abmelden gelöscht. Teile den Schlüssel mit niemandem.</p>
         <button class="primary" id="saveAthlete">Speichern und abgleichen</button>
         <div id="connectMsg" class="status"></div>
       </div>
@@ -153,28 +201,52 @@ svg .tl{stroke:var(--jersey);stroke-width:2.5;stroke-dasharray:6 5}svg text{font
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-/* Einmalig in Supabase (SQL Editor) ausführen:
+/* Neue Funktionen brauchen KEINE neuen Spalten. Nur falls noch nie ausgeführt, einmalig in Supabase (SQL Editor):
    alter table challenge_scores add column if not exists weeks jsonb;
+   alter table challenge_scores add column if not exists wkg numeric;
+   Für Teams und Reaktionen (optional, ohne sie läuft alles weiter):
+   alter table challenge_scores add column if not exists team text;
+   create table if not exists challenge_reactions (user_id uuid default auth.uid() references auth.users on delete cascade, target_id uuid, emoji text, primary key (user_id, target_id, emoji));
+   alter table challenge_reactions enable row level security;
+   create policy "lesen" on challenge_reactions for select to authenticated using (true);
+   create policy "eigene setzen" on challenge_reactions for insert to authenticated with check (user_id = auth.uid());
+   create policy "eigene loeschen" on challenge_reactions for delete to authenticated using (user_id = auth.uid());
    Die Tabelle weekly_tasks wird nicht mehr gebraucht. */
 
-const CHALLENGE_START = "2026-12-14";
+const CHALLENGE_START = "2026-12-13";   // Woche 1 läuft 7 Tage ab diesem Datum
 const WEEKS = 15, WEEKLY_TSS_TARGET = 250, FULL_WEEK_DAYS = 3, DAILY_TSS_MIN = 20;
-const FULL_CONSISTENCY_WEEKS = 12, LONG_RIDE_MIN = 90;
+const LONG_RIDE_MIN = 90;
 const GROUP_RE = /gruppe|group|club|treff/i;   // erkennt Gruppenfahrten an Name oder Tags
-const POINTS = { consistency: 30, tss: 25, time: 20, tasks: 15 };
+const WELLNESS_DAYS = 90, FITNESS_CTL_REF = 100;   // Fitness-Score: CTL 100 = 100 Punkte (nur für dich, nicht in der Wertung)
+const WEEKLY_ELEV_TARGET = 800;           // Höhenmeter pro Woche für die volle Punktzahl
+const MIN_WEEK_MIN = 180;                 // Serie und Steigerung: mindestens 3 Stunden pro Woche
+// W/kg-Stufen: [ab W/kg, Name, Symbol]
+const TIER0 = [0, "Einsteiger", "🌱"];
+const TIERS = [[1, "Schnecke", "🐌"], [1.5, "Kaffeefahrer", "☕"], [2, "Radweg-Held", "🚲"], [2.5, "Feierabendrunde", "🌇"],
+  [3, "Clubfahrer", "🚴"], [3.5, "Bergziege", "🐐"], [4, "Gipfelstürmer", "⛰️"], [4.5, "Rennfuchs", "🦊"],
+  [5, "Kraftpaket", "💪"], [5.5, "Adler", "🦅"], [6, "Rakete", "🚀"], [6.5, "Blitz", "⚡"], [7, "Legende", "👑"]];
+const tierOf = w => [TIER0, ...TIERS].filter(t => w >= t[0]).pop();
 const TASKS = ["Ausfahrt von mindestens 90 Minuten", "An 3 verschiedenen Tagen trainiert", "Bei einer Gruppenfahrt dabei"];
 
-let sb = null, user = null, apiKeyMemory = "", activities = [], rows = [], mode = "login";
+const THEMES = [{ n: "Bergwoche", k: 1, t: "Der Höhenmeter-Bonus zählt doppelt" }, { n: "Ausdauerwoche", k: 2, t: "Der Bonus für die längste Ausfahrt zählt doppelt" }, { n: "Belastungswoche", k: 0, t: "Der TSS-Bonus zählt doppelt" }];
+const CROWN_BONUS = 10;                   // Wochensieger
+const TEAM_GOAL_H = 1000, MILESTONES = [250, 500, 750, 1000];   // gemeinsames Teamziel in Stunden
+const RAMP_WARN = 8;                      // CTL-Anstieg pro 7 Tage, ab dem eine Warnung erscheint
+// Bonus ohne Obergrenze: [ab Wert, je Schritt, Punkte je Schritt]. Über dem doppelten Zielwert zählt der Bonus nur halb.
+const BONUS = { tss: [WEEKLY_TSS_TARGET, 50, 3], elev: [WEEKLY_ELEV_TARGET, 100, 1], long: [LONG_RIDE_MIN, 30, 1] };
+
+let tierUp = "", sb = null, user = null, apiKeyMemory = localStorage.getItem("wc_key") || "", activities = [], wellness = [], ftpInfo = { ftp: 0, kg: 0, wkg: 0, src: "" }, sqlHint = "", rows = [], myWeeks = null, mode = "login";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const r1 = n => Math.round(n * 10) / 10;
 const ini = n => (String(n || "?").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2) || "?").toUpperCase();
 
 /* ---------- Kopfbereich ---------- */
-const weekStart = d => { const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
-const isoDay = d => d.toISOString().slice(0, 10);
-const challengeStart = weekStart(new Date(CHALLENGE_START + "T00:00:00"));
-const weekIndex = Math.floor((weekStart(new Date()) - challengeStart) / 604800000);
+const dayStart = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+const isoDay = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+const challengeStart = dayStart(CHALLENGE_START + "T00:00:00");
+const START_LABEL = challengeStart.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
+const weekIndex = Math.floor(Math.round((dayStart(new Date()) - challengeStart) / 86400000) / 7);
 const wi = Math.max(0, Math.min(WEEKS - 1, weekIndex));
 $("heroTitle").textContent = weekIndex < 0
   ? "Start am " + new Date(CHALLENGE_START).toLocaleDateString("de-DE", { day: "numeric", month: "long" })
@@ -218,6 +290,7 @@ async function showAccount() {
     { user_id: user.id, display_name: myName(), effort_points: 0, team_hours: 0, updated_at: new Date().toISOString() },
     { onConflict: "user_id", ignoreDuplicates: true });
   await loadRanking();
+  if (apiKeyMemory && localStorage.getItem("wc_athlete_id")) doSync();
 }
 
 function setMode(m) {
@@ -243,7 +316,7 @@ $("submit").onclick = async () => {
     $("authMsg").textContent = error ? error.message : "";
   }
 };
-$("logout").onclick = async () => { apiKeyMemory = ""; activities = []; await sb.auth.signOut(); };
+$("logout").onclick = async () => { apiKeyMemory = ""; activities = []; wellness = []; myWeeks = null; ftpInfo = { ftp: 0, kg: 0, wkg: 0, src: "" }; localStorage.removeItem("wc_weight"); localStorage.removeItem("wc_ftp"); localStorage.removeItem("wc_tier"); localStorage.removeItem("wc_key"); localStorage.removeItem("wc_athlete_id"); await sb.auth.signOut(); };
 
 function showTab(id) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.page === id));
@@ -256,30 +329,66 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
 
 /* ---------- Intervals.icu ---------- */
 $("saveAthlete").onclick = () => {
-  const id = $("athleteId").value.trim(); apiKeyMemory = $("apiKey").value.trim();
-  if (!id || !apiKeyMemory) return $("connectMsg").textContent = "Bitte Athleten-ID und API-Schlüssel eintragen.";
-  sessionStorage.setItem("wc_athlete_id", id);
+  const id = $("athleteId").value.trim(), key = $("apiKey").value.trim() || apiKeyMemory;
+  if (!id || !key) return $("connectMsg").textContent = "Bitte Athleten-ID und API-Schlüssel eintragen.";
+  apiKeyMemory = key; localStorage.setItem("wc_athlete_id", id); localStorage.setItem("wc_key", key);
+  localStorage.setItem("wc_weight", $("weightKg").value.trim()); localStorage.setItem("wc_ftp", $("ftpManual").value.trim()); localStorage.setItem("wc_team", $("teamName").value.trim());
   $("connectMsg").textContent = "Gespeichert.";
   showTab("mine"); doSync();
 };
 $("sync").onclick = doSync;
-if (sessionStorage.getItem("wc_athlete_id")) $("athleteId").value = sessionStorage.getItem("wc_athlete_id");
+if (localStorage.getItem("wc_athlete_id")) $("athleteId").value = localStorage.getItem("wc_athlete_id");
+$("weightKg").value = localStorage.getItem("wc_weight") || ""; $("ftpManual").value = localStorage.getItem("wc_ftp") || ""; $("teamName").value = localStorage.getItem("wc_team") || "";
 
 async function doSync() {
-  const athlete = $("athleteId").value.trim() || sessionStorage.getItem("wc_athlete_id");
+  const athlete = $("athleteId").value.trim() || localStorage.getItem("wc_athlete_id");
   const token = apiKeyMemory || $("apiKey").value.trim();
   if (!athlete || !token) { showTab("connect"); $("connectMsg").textContent = "Trage zuerst Athleten-ID und API-Schlüssel ein."; return; }
   $("syncMsg").textContent = "Lade Aktivitäten …";
   try {
     const url = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athlete)}/activities?oldest=${isoDay(challengeStart)}&newest=${isoDay(new Date())}`;
-    const res = await fetch(url, { headers: { Authorization: "Basic " + btoa("API_KEY:" + token) } });
+    const headers = { Authorization: "Basic " + btoa("API_KEY:" + token) };
+    const res = await fetch(url, { headers });
     if (!res.ok) throw new Error("Intervals.icu antwortete mit HTTP " + res.status);
     activities = await res.json();
     if (!Array.isArray(activities)) throw new Error("Unerwartetes API-Format.");
-    await saveScores();
-    $("syncMsg").textContent = `${activities.length} Aktivitäten abgeglichen. Wochenaufgaben und Punkte sind aktualisiert.`;
+    try {   // Fitnessdaten (CTL/ATL) sind optional: schlägt das fehl, läuft der Rest trotzdem
+      const from = new Date(); from.setDate(from.getDate() - WELLNESS_DAYS);
+      const wr = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athlete)}/wellness?oldest=${isoDay(from)}&newest=${isoDay(new Date())}`, { headers });
+      const wd = wr.ok ? await wr.json() : [];
+      wellness = (Array.isArray(wd) ? wd : []).filter(d => d.ctl != null && d.atl != null).sort((a, b) => String(a.id) < String(b.id) ? -1 : 1);
+    } catch { wellness = []; }
+    sqlHint = "";
+    let prof = null;
+    try { const pr = await fetch(`https://intervals.icu/api/v1/athlete/${encodeURIComponent(athlete)}`, { headers }); prof = pr.ok ? await pr.json() : null; } catch {}
+    computeWkg(prof);
+    const ok = await saveScores();
+    if (ok) $("syncMsg").textContent = tierUp + (activities.length
+      ? `${activities.length} Aktivitäten abgeglichen. Wochenaufgaben und Punkte sind aktualisiert.`
+      : `Keine Aktivitäten seit dem Challenge-Start (${START_LABEL}) gefunden. Fahrten davor zählen nicht.`) + sqlHint;
   } catch (e) {
     $("syncMsg").textContent = "Abgleich fehlgeschlagen: " + e.message + ". Prüfe ID, Schlüssel und Browser-CORS.";
+  }
+}
+
+function computeWkg(prof) {
+  const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return n > 0 ? n : 0; };
+  const kg = num($("weightKg").value) || num(prof?.icu_weight) || num(prof?.weight) || num([...wellness].reverse().find(d => d.weight)?.weight);
+  let ftp = num($("ftpManual").value), src = "eingegeben";
+  if (!ftp) {
+    const ss = (prof?.sportSettings || []).find(x => x.ftp && (x.types || []).some(t => /ride/i.test(t)));
+    ftp = num(ss?.ftp) || num(prof?.ftp); src = "aus Intervals.icu";
+  }
+  if (!ftp) {   // grobe Schätzung: 95 % der besten normalisierten Leistung einer Fahrt ab 20 Minuten
+    const best = Math.max(0, ...activities.filter(a => isRide(a) && actMin(a) >= 20).map(a => num(a.icu_weighted_avg_watts ?? a.average_watts)));
+    ftp = Math.round(best * 0.95); src = "grob geschätzt";
+  }
+  ftpInfo = { ftp, kg, src, wkg: ftp && kg ? ftp / kg : 0 };
+  tierUp = "";
+  if (ftpInfo.wkg) {
+    const t = tierOf(ftpInfo.wkg), prev = localStorage.getItem("wc_tier");
+    if (prev !== null && t[0] > Number(prev)) tierUp = `🎉 Neue Stufe: ${t[2]} ${t[1]}! `;
+    localStorage.setItem("wc_tier", String(t[0]));
   }
 }
 
@@ -287,10 +396,11 @@ const actDate = a => new Date(a.start_date_local || a.start_date || a.startDate)
 const actTss = a => Number(a.icu_training_load ?? a.training_load ?? a.tss ?? 0);
 const actMin = a => Number(a.moving_time ?? a.elapsed_time ?? 0) / 60;
 const actElev = a => Number(a.total_elevation_gain ?? a.elevation_gain ?? 0);
+const actKm = a => Number(a.distance ?? 0) / 1000;
 const isRide = a => !a.type || /ride|cycl|bike/i.test(a.type);
 
 function weekStats(i) {
-  const s = new Date(challengeStart.getTime() + i * 604800000), e = new Date(s.getTime() + 604800000);
+  const s = new Date(challengeStart); s.setDate(s.getDate() + 7 * i); const e = new Date(s); e.setDate(e.getDate() + 7);
   const acts = activities.filter(a => actDate(a) >= s && actDate(a) < e);
   const days = new Set(acts.filter(a => actTss(a) >= DAILY_TSS_MIN).map(a => isoDay(actDate(a)))).size;
   return {
@@ -298,58 +408,239 @@ function weekStats(i) {
     minutes: Math.round(acts.reduce((n, a) => n + actMin(a), 0)),
     elevation: Math.round(acts.reduce((n, a) => n + actElev(a), 0)),
     days,
+    maxMin: Math.round(Math.max(0, ...acts.filter(isRide).map(actMin))),
+    maxKm: Math.round(Math.max(0, ...acts.filter(isRide).map(actKm))),
     long: acts.some(a => isRide(a) && actMin(a) >= LONG_RIDE_MIN),
     group: acts.some(a => GROUP_RE.test((a.name || "") + " " + JSON.stringify(a.tags || [])))
   };
 }
 const tasksDone = w => [w.long, w.days >= FULL_WEEK_DAYS, w.group];
 
+// Punkte einer Woche (maximal 100). Der Gesamtstand ist die Summe aller Wochen und nach oben offen.
+function weekParts(weeks, i) {
+  const w = weeks[i], ok = w.minutes >= MIN_WEEK_MIN;
+  const run = runs(weeks.slice(0, i + 1)).pop();
+  return [
+    ["Trainingstage", Math.min(5, w.days) * 5, 25],
+    ["Belastung (TSS)", Math.min(1, w.tss / WEEKLY_TSS_TARGET) * 20, 20],
+    ["Trainingszeit", Math.min(1, w.minutes / 300) * 15, 15],
+    ["Höhenmeter", Math.min(1, w.elevation / WEEKLY_ELEV_TARGET) * 10, 10],
+    ["Wochenaufgaben", tasksDone(w).filter(Boolean).length * 5, 15],
+    ["Serie (≥ 3 h pro Woche)", ok ? Math.min(10, run * 2) : 0, 10],
+    ["Steigerung zur Vorwoche", ok && i > 0 && w.minutes > weeks[i - 1].minutes ? 5 : 0, 5]
+  ];
+}
+
+function bonusPts(v, [base, step, pts]) {
+  const over = Math.max(0, v - base), full = Math.min(over, base), rest = over - full;
+  return (Math.floor(full / step) + Math.floor(rest / step) * 0.5) * pts;
+}
+const weekBonus = w => [["Bonus Belastung", bonusPts(w.tss, BONUS.tss), null], ["Bonus Höhenmeter", bonusPts(w.elevation, BONUS.elev), null],
+  ["Bonus lange Ausfahrt", bonusPts(w.maxMin || 0, BONUS.long), null]];
+const weekAll = (weeks, i) => [...weekParts(weeks, i), ...weekBonus(weeks[i]).map((p, k) => THEMES[i % 3].k === k ? [p[0], p[1] * 2, null] : p)];
+const sumP = p => p.reduce((n, x) => n + x[1], 0);
+
 function score(weeks) {
-  let full = 0, t = 0, m = 0, tk = 0, h = 0;
-  weeks.forEach(w => {
-    if (w.days >= FULL_WEEK_DAYS) full++;
-    t += Math.min(1, w.tss / WEEKLY_TSS_TARGET); m += Math.min(1, w.minutes / 300);
-    tk += tasksDone(w).filter(Boolean).length; h += w.minutes / 60;
+  let parts = null, total = 0, week = 0, weekBase = 0;
+  weeks.forEach((_, i) => {
+    const p = weekAll(weeks, i);
+    parts = parts ? parts.map((x, k) => [x[0], x[1] + p[k][1], x[2] == null ? null : x[2] + p[k][2]]) : p.map(x => [...x]);
+    const sum = sumP(p);
+    total += sum; if (i === weeks.length - 1) { week = sum; weekBase = sumP(p.filter(x => x[2] != null)); }
   });
-  const n = wi + 1;
-  const effort = Math.min(POINTS.consistency, full / FULL_CONSISTENCY_WEEKS * POINTS.consistency)
-    + Math.min(POINTS.tss, t / n * POINTS.tss) + Math.min(POINTS.time, m / n * POINTS.time) + Math.min(POINTS.tasks, tk);
-  return { effort: r1(effort), hours: r1(h) };
+  return { effort: r1(total), hours: r1(weeks.reduce((n, w) => n + w.minutes, 0) / 60), parts: parts || [], week, weekBonus: r1(week - weekBase) };
+}
+
+/* ---------- Serie, Abzeichen, Wochensieger ---------- */
+const okWeek = w => !!w && w.minutes >= MIN_WEEK_MIN;
+function runs(ws) { let c = 0, used = false; return ws.map(w => { if (okWeek(w)) c++; else if (!used && c > 0) used = true; else c = 0; return c; }); }   // Streak-Schutz: eine verzeihbare Woche
+function bestRun(ws) { return Math.max(0, ...runs(ws)); }
+function streakNow(ws) { const p = okWeek(ws[ws.length - 1]) ? ws : ws.slice(0, -1); return runs(p).pop() || 0; }
+const BADGES = [
+  ["🏔️", "Bergfest", "1.000 hm in einer Woche", ws => ws.some(w => w.elevation >= 1000)],
+  ["🛣️", "Century", "100-km-Fahrt", ws => ws.some(w => (w.maxKm || 0) >= 100)],
+  ["🔥", "Serienfahrer", "5 Wochen Serie", ws => bestRun(ws) >= 5],
+  ["👥", "Teamplayer", "Erste Gruppenfahrt", ws => ws.some(w => w.group)],
+  ["⏱️", "Zehnerpack", "10 Stunden in einer Woche", ws => ws.some(w => w.minutes >= 600)],
+  ["💯", "Volle Woche", "100 Grundpunkte in einer Woche", ws => ws.some((_, i) => sumP(weekParts(ws, i)) >= 99.99)],
+  ["👑", "Wochensieger", "Eine Woche gewonnen", (ws, r) => (r.crowns || 0) > 0]
+];
+const earned = r => BADGES.filter(b => b[3](r.weeks || [], r));
+
+function crowns(list) {   // Wochensieger gibt es erst, wenn die Woche vorbei ist
+  const wins = {}, byWeek = [], completed = Math.max(0, Math.min(weekIndex, WEEKS));
+  for (let i = 0; i < completed; i++) {
+    const pts = list.map(r => { const w = r.weeks || []; return w[i] ? r1(sumP(weekAll(w, i))) : 0; });
+    const best = Math.max(...pts); if (best <= 0) continue;
+    const win = list.filter((_, k) => pts[k] === best);
+    win.forEach(r => wins[r.user_id] = (wins[r.user_id] || 0) + 1);
+    byWeek.push({ week: i, pts: best, names: win.map(r => r.display_name || "Teilnehmer") });
+  }
+  return { wins, byWeek };
 }
 
 async function saveScores() {
   if (!user) return;
   const weeks = []; for (let i = 0; i <= wi; i++) weeks.push(weekStats(i));
+  myWeeks = weeks;
   const sc = score(weeks);
-  const { error } = await sb.from("challenge_scores").upsert({
-    user_id: user.id, display_name: myName(), effort_points: sc.effort, team_hours: sc.hours,
-    weeks, updated_at: new Date().toISOString()
-  }, { onConflict: "user_id" });
-  if (error) $("syncMsg").textContent = "Gespeichert ging schief: " + error.message;
+  const row = { user_id: user.id, display_name: myName(), effort_points: sc.effort, team_hours: sc.hours, weeks, updated_at: new Date().toISOString() };
+  if (ftpInfo.wkg) row.wkg = Math.round(ftpInfo.wkg * 100) / 100;
+  const tm = (localStorage.getItem("wc_team") || "").trim().slice(0, 24); if (tm) row.team = tm;
+  let { error } = await sb.from("challenge_scores").upsert(row, { onConflict: "user_id" });
+  if (error && (row.wkg || row.team) && /wkg|team/i.test(error.message)) {
+    delete row.wkg; delete row.team;
+    ({ error } = await sb.from("challenge_scores").upsert(row, { onConflict: "user_id" }));
+    if (!error) sqlHint = " Damit andere deinen W/kg-Rang sehen (und für Teams), führe im SQL Editor aus: alter table challenge_scores add column if not exists wkg numeric; alter table challenge_scores add column if not exists team text;";
+  }
+  if (error) $("syncMsg").textContent = "Speichern fehlgeschlagen: " + error.message + " (Wurde der SQL-Befehl für die Spalte weeks ausgeführt?)";
   await loadRanking();
+  return !error;
 }
 
 /* ---------- Rangliste ---------- */
 async function loadRanking() {
-  const { data, error } = await sb.from("challenge_scores")
-    .select("user_id,display_name,effort_points,team_hours,weeks").order("effort_points", { ascending: false });
+  const sel = c => sb.from("challenge_scores").select(c).order("effort_points", { ascending: false });
+  let { data, error } = await sel("user_id,display_name,effort_points,team_hours,weeks,wkg,team");
+  if (error && /wkg|team/i.test(error.message)) ({ data, error } = await sel("user_id,display_name,effort_points,team_hours,weeks"));
   if (error) { $("rows").innerHTML = `<li class="muted">${esc(error.message)}</li>`; return; }
   rows = data || [];
-  $("rows").innerHTML = rows.length ? rows.map((r, i) => `
-    <li><button class="rk ${i === 0 && r.effort_points > 0 ? "lead" : ""}" data-i="${i}">
-      <span class="pos">${i + 1}</span><span class="av">${esc(ini(r.display_name))}</span>
-      <span class="nm">${esc(r.display_name || "Teilnehmer")}${r.user_id === user.id ? " <em>(du)</em>" : ""}</span>
-      <span class="bar2"><i style="width:${Math.min(100, Number(r.effort_points || 0))}%"></i></span>
-      <span class="pts">${Number(r.effort_points || 0).toFixed(1)}</span></button></li>`).join("")
-    : '<li class="muted">Noch niemand dabei.</li>';
-  $("teamHours").textContent = Math.round(rows.reduce((n, r) => n + Number(r.team_hours || 0), 0)) + " h";
+  rows.forEach(r => {   // Punkte aus den Wochendaten neu berechnen, so passen alle Stände zur aktuellen Wertung
+    r.weeks = Array.isArray(r.weeks) ? r.weeks : [];
+    if (r.weeks.length) { const sc = score(r.weeks); r.base = sc.effort; r.hours = sc.hours; }
+    else { r.base = Number(r.effort_points || 0); r.hours = Number(r.team_hours || 0); }
+  });
+  const cr = rows.length > 1 ? crowns(rows) : { wins: {}, byWeek: [] };
+  rows.forEach(r => { r.crowns = cr.wins[r.user_id] || 0; r.total = r1(r.base + CROWN_BONUS * r.crowns); });
+  rows.sort((a, b) => b.total - a.total || String(a.display_name).localeCompare(String(b.display_name)));
+  await loadReactions(); renderRows(); renderExtras(cr);
+  const hrs = rows.reduce((n, r) => n + r.hours, 0);
+  $("teamHours").textContent = Math.round(hrs) + " h";
+  $("goal").innerHTML = goalHtml(hrs);
   $("cnt").textContent = rows.length;
-  const me = rows.find(r => r.user_id === user.id);
-  $("myScore").textContent = me ? Number(me.effort_points).toFixed(1) : "–";
+  const mi = rows.findIndex(r => r.user_id === user.id);
+  $("myScore").textContent = mi >= 0 ? rows[mi].total.toFixed(1) : "–";
+  const g = gapHtml(mi); $("gap").innerHTML = g; $("gap").classList.toggle("hidden", !g);
+  const lw = cr.byWeek[cr.byWeek.length - 1];
+  $("winner").classList.toggle("hidden", !lw);
+  if (lw) $("winner").innerHTML = `<b>👑 Wochensieger Woche ${lw.week + 1}</b><span>${lw.names.map(esc).join(" und ")} mit ${r1(lw.pts)} Punkten. Das bringt +${CROWN_BONUS} Bonuspunkte.</span>`;
   renderMine();
 }
+
+function gapHtml(i) {   // Abstand zum Vordermann
+  const me = rows[i]; if (!me) return "";
+  if (rows.length === 1) return `<b>Du bist die Erste oder der Erste!</b><span>Lade Freunde ein, damit die Jagd losgeht.</span>`;
+  if (i === 0) {
+    const d = r1(me.total - rows[1].total);
+    return d <= 0 ? `<b>Platz 1 🥇</b><span>Du bist punktgleich mit ${esc(rows[1].display_name)}.</span>`
+      : `<b>Platz 1 🥇</b><span>Du führst mit ${d} Punkten Vorsprung vor ${esc(rows[1].display_name)}.</span>`;
+  }
+  const up = rows[i - 1], d = r1(up.total - me.total);
+  return d <= 0 ? `<b>Gleichauf</b><span>Du bist punktgleich mit ${esc(up.display_name)} auf Platz ${i}.</span>`
+    : `<b>Noch ${d} Punkte</b><span>bis Platz ${i} (${esc(up.display_name)}).</span>`;
+}
+
+function goalHtml(h) {   // Gemeinsamer Fortschrittsbalken mit Meilensteinen
+  const pct = Math.min(100, h / TEAM_GOAL_H * 100), next = MILESTONES.find(m => h < m);
+  return `<div class="goalh"><b>${Math.round(h)} von ${TEAM_GOAL_H} Stunden</b><span class="muted">${next ? `Noch ${Math.ceil(next - h)} h bis ${next} h` : "Teamziel geschafft! 🎉"}</span></div>
+    <div class="goalbar" role="img" aria-label="Teamziel zu ${Math.round(pct)} Prozent erreicht"><i style="width:${pct}%"></i>${MILESTONES.map(m =>
+      `<span class="ms ${h >= m ? "on" : ""} ${m === TEAM_GOAL_H ? "end" : ""}" style="left:${m / TEAM_GOAL_H * 100}%"><small>${h >= m ? "✓ " : ""}${m} h</small></span>`).join("")}</div>`;
+}
+
+/* ---------- Ansichten, Duell, Teams, Feed, Reaktionen ---------- */
+let view = "total", reacts = [];
+const wpts = (r, i) => (r.weeks || [])[i] ? r1(sumP(weekAll(r.weeks, i))) : 0;
+const VIEWS = { total: ["Gesamt", r => r.total, v => v.toFixed(1)], week: ["Diese Woche", r => wpts(r, wi), v => v.toFixed(1)],
+  wkg: ["W/kg", r => Number(r.wkg || 0), v => v.toFixed(2)], pph: ["Punkte/Std.", r => r.hours > 0 ? r.total / r.hours : 0, v => v.toFixed(1)] };
+$("vsw").innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button data-v="${k}" class="${k === view ? "on" : ""}">${v[0]}</button>`).join("");
+$("vsw").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; view = b.dataset.v; document.querySelectorAll("#vsw button").forEach(x => x.classList.toggle("on", x === b)); renderRows(); };
+
+function renderRows() {
+  const [, val, fmt] = VIEWS[view];
+  const order = rows.map((r, i) => ({ r, i, v: val(r) })).sort((a, b) => b.v - a.v || a.i - b.i);
+  const top = Math.max(0.0001, ...order.map(o => o.v));
+  const icons = r => {
+    const st = streakNow(r.weeks);
+    const b = earned(r).filter(x => x[0] !== "👑" && x[0] !== "🔥").slice(0, 4).map(x => `<span title="${esc(x[1])}: ${esc(x[2])}">${x[0]}</span>`).join("");
+    return (st >= 2 ? `<span title="${st} Wochen in Folge mit mindestens 3 Stunden">🔥${st}</span> ` : "") + (r.crowns ? `<span title="${r.crowns}× Wochensieger">👑${r.crowns}</span> ` : "") + b;
+  };
+  $("rows").innerHTML = order.length ? order.map((o, p) => { const r = o.r; return `
+    <li><button class="rk ${p === 0 && o.v > 0 ? "lead" : ""}" data-i="${o.i}">
+      <span class="pos">${p + 1}</span><span class="av">${esc(ini(r.display_name))}</span>
+      <span class="nm">${esc(r.display_name || "Teilnehmer")}${r.user_id === user.id ? " <em>(du)</em>" : ""}${Number(r.wkg) > 0 ? ` <span class="bd" title="${tierOf(Number(r.wkg))[1]}">${tierOf(Number(r.wkg))[2]}</span>` : ""}<span class="ic">${icons(r)}</span></span>
+      <span class="bar2"><i style="width:${o.v / top * 100}%"></i></span>
+      <span class="pts">${fmt(o.v)}</span></button></li>`; }).join("") : '<li class="muted">Noch niemand dabei.</li>';
+}
+
+function renderExtras(cr) {
+  const th = THEMES[wi % 3], started = weekIndex >= 0;
+  $("wtheme").classList.toggle("hidden", !started);
+  $("wtheme").innerHTML = `<b>🎯 Woche ${wi + 1}: ${th.n}</b><span>${th.t}.</span>`;
+  // Wochen-Duell: Paarung wechselt jede Woche, Sieger hat mehr Wochenpunkte
+  const hs = s => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const duel = w => { const o = [...rows].sort((a, b) => hs(a.user_id + w) - hs(b.user_id + w)), k = o.findIndex(r => r.user_id === user.id), opp = k >= 0 ? o[k ^ 1] : null;
+    return opp ? { a: wpts(o[k], w), b: wpts(opp, w), n: esc(opp.display_name || "Teilnehmer") } : null; };
+  const d = started && rows.length > 1 ? duel(wi) : null, last = d && wi > 0 && weekIndex > 0 ? duel(wi - 1) : null;
+  $("duel").classList.toggle("hidden", !d);
+  if (d) $("duel").innerHTML = `<b>⚔️ Wochen-Duell gegen ${d.n}</b><span>Diese Woche: du ${d.a}, ${d.n} ${d.b}. ${d.a > d.b ? "Du führst." : d.a < d.b ? "Du liegst hinten." : "Gleichstand."}${last ? ` Letzte Woche: ${last.a > last.b ? "Sieg 🏆" : last.a < last.b ? "knapp verloren" : "Unentschieden"} (${last.a} zu ${last.b}).` : ""}</span>`;
+  // Teams
+  const tm = {};
+  rows.forEach(r => { const t = (r.team || "").trim(); if (!t) return; const e = tm[t] = tm[t] || { n: t, p: 0, m: 0 }; e.p += r.total; e.m++; });
+  const tl = Object.values(tm).sort((a, b) => b.p - a.p);
+  $("teams").innerHTML = tl.map((t, i) => `<li><span>${i + 1}.</span><span>${esc(t.n)} <em class="muted">(${t.m})</em></span><span>${r1(t.p)} Punkte</span></li>`).join("") || '<li class="muted">Noch keine Teams. Trage unter „Intervals.icu“ einen Teamnamen ein.</li>';
+  // Aktivitäts-Feed aus den Wochendaten, niemand muss etwas posten
+  const ev = [];
+  rows.forEach(r => { const n = esc(r.display_name || "Teilnehmer"), ws = r.weeks;
+    BADGES.forEach(b => { if (b[1] === "Wochensieger") return; const i = ws.findIndex((_, k) => b[3](ws.slice(0, k + 1), r)); if (i >= 0) ev.push([i, `${b[0]} ${n} hat „${b[1]}“ geholt`]); }); });
+  cr.byWeek.forEach(w => ev.push([w.week, `👑 ${w.names.map(esc).join(" und ")} gewinnt Woche ${w.week + 1}`]));
+  ev.sort((a, b) => b[0] - a[0]);
+  $("feed").innerHTML = ev.slice(0, 10).map(e => `<li><span>Wo. ${e[0] + 1}</span><span style="white-space:normal">${e[1]}</span></li>`).join("") || '<li class="muted">Noch nichts passiert.</li>';
+}
+
+const RX = ["👍", "🔥", "👏"];
+async function loadReactions() { try { const { data, error } = await sb.from("challenge_reactions").select("user_id,target_id,emoji"); reacts = error ? [] : data || []; } catch { reacts = []; } }
+async function react(t, e) {
+  const mine = reacts.some(x => x.user_id === user.id && x.target_id === t && x.emoji === e), q = sb.from("challenge_reactions");
+  const { error } = mine ? await q.delete().match({ user_id: user.id, target_id: t, emoji: e }) : await q.insert({ user_id: user.id, target_id: t, emoji: e });
+  if (error) alert("Reaktionen brauchen die Tabelle challenge_reactions (SQL steht als Kommentar oben im Code).");
+  await loadReactions();
+}
+const rxHtml = r => `<div class="rx">${RX.map(e => { const n = reacts.filter(x => x.target_id === r.user_id && x.emoji === e).length, on = reacts.some(x => x.target_id === r.user_id && x.emoji === e && x.user_id === user.id);
+  return r.user_id === user.id ? (n ? `<span>${e} ${n}</span>` : "") : `<button data-rx="${e}" data-t="${r.user_id}" class="${on ? "on" : ""}">${e} ${n || ""}</button>`; }).join("")}</div>`;
+
+function recordsHtml(r) {
+  const ws = r.weeks || []; if (!ws.length) return "";
+  const pts = ws.map((_, i) => r1(sumP(weekAll(ws, i)))), cur = ws.length - 1;
+  const rec = [["Längste Fahrt", w => w.maxMin, "min"], ["Weiteste Fahrt", w => w.maxKm, "km"], ["Meiste Höhenmeter", w => w.elevation, "hm"], ["Beste Woche", (w, i) => pts[i], "Punkte"]];
+  return `<h3>Persönliche Bestwerte</h3><ul class="acts">${rec.map(([n, f, u]) => { const v = ws.map(f), best = Math.max(...v), prev = Math.max(0, ...v.slice(0, cur));
+    return `<li><span style="min-width:200px;color:inherit">${n}</span><span>${best} ${u}${cur > 0 && best > prev && v[cur] === best ? " 🆕 Neuer Rekord!" : ""}</span></li>`; }).join("")}</ul>`;
+}
+
+function recapHtml(r) {   // Wochenrückblick: letzte abgeschlossene Woche, in Woche 1 die laufende
+  const ws = r.weeks || [], i = weekIndex >= 1 ? Math.min(weekIndex - 1, ws.length - 1) : ws.length - 1;
+  if (i < 0 || !ws[i]) return "";
+  const w = ws[i], p = wpts(r, i), prev = i > 0 ? wpts(r, i - 1) : null, rk = [...rows].sort((a, b) => wpts(b, i) - wpts(a, i)).findIndex(x => x.user_id === r.user_id) + 1;
+  const txt = `Meine Woche ${i + 1} in der Winterchallenge: ${p} Punkte, Wochenrang ${rk}, ${w.tss} TSS, ${r1(w.minutes / 60)} h, ${w.elevation} hm.`;
+  return `<div class="fstate" style="border-color:var(--jersey)"><b>📅 Wochenrückblick, Woche ${i + 1}</b><span>${p} Punkte${prev != null ? ` (${p >= prev ? "+" : ""}${r1(p - prev)} zur Vorwoche)` : ""}, Wochenrang ${rk} von ${rows.length}. ${w.tss} TSS, ${r1(w.minutes / 60)} h, ${w.elevation} hm, längste Fahrt ${w.maxMin} min.</span><br><button id="share" data-t="${esc(txt)}" style="margin-top:8px">Teilen</button></div>`;
+}
+$("mineBody").onclick = e => { const b = e.target.closest("#share"); if (!b) return; const t = b.dataset.t; navigator.share ? navigator.share({ text: t }).catch(() => {}) : navigator.clipboard.writeText(t).then(() => b.textContent = "Kopiert ✓"); };
+
+function acc(h) {   // Profil in Abschnitte: nur „Diese Woche“ ist anfangs offen
+  const [head, ...p] = h.split("<h3");
+  return head + p.map(s => { const m = s.match(/^[^>]*>(.*?)<\/h3>([\s\S]*)$/); return m ? `<details class="acc" ${m[1].startsWith("Diese Woche") ? "open" : ""}><summary>${m[1]}</summary>${m[2]}</details>` : "<h3" + s; }).join("");
+}
+
+/* ---------- Dunkelmodus & Installation ---------- */
+const setTheme = t => { document.documentElement.dataset.theme = t; localStorage.setItem("wc_theme", t); $("theme").textContent = t === "dark" ? "☀️" : "🌙"; };
+setTheme(localStorage.getItem("wc_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+const icon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0f1e33"/><text x="50" y="68" font-size="56" text-anchor="middle">🚴</text></svg>');
+const mf = document.createElement("link"); mf.rel = "manifest";
+mf.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify({ name: "Winterchallenge", short_name: "Challenge", start_url: location.href.split("#")[0], display: "standalone", background_color: "#0f1e33", theme_color: "#0f1e33", icons: [{ src: icon, sizes: "any", type: "image/svg+xml" }] }));
+const ai = document.createElement("link"); ai.rel = "apple-touch-icon"; ai.href = icon; document.head.append(mf, ai);
+
 $("rows").onclick = e => { const b = e.target.closest("[data-i]"); if (b) openDetail(+b.dataset.i); };
-$("detail").onclick = e => { if (e.target.closest(".back")) closeDetail(); };
+$("detail").onclick = async e => { if (e.target.closest(".back")) return closeDetail(); const b = e.target.closest("[data-rx]"); if (b) { await react(b.dataset.t, b.dataset.rx); const i = rows.findIndex(r => r.user_id === b.dataset.t); if (i >= 0) { openDetail(i); } } };
 function openDetail(i) {
   $("board").classList.add("hidden"); $("detail").classList.remove("hidden");
   $("detail").innerHTML = `<button class="back">‹ Zur Rangliste</button>` + profile(rows[i], i + 1);
@@ -371,11 +662,83 @@ function chart(weeks) {
   return s + "</svg>";
 }
 
+function pointsChart(weeks) {
+  const W = 600, H = 130, bw = W / WEEKS;
+  const pts = weeks.map((_, i) => sumP(weekAll(weeks, i))), max = Math.max(100, ...pts), y = v => H - v / max * H;
+  let s = `<svg viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Punkte pro Woche"><line class="tl" x1="0" x2="${W}" y1="${y(100)}" y2="${y(100)}"/>`;
+  for (let i = 0; i < WEEKS; i++) {
+    const x = i * bw + 5, p = weeks[i] ? pts[i] : null;
+    s += p == null ? `<rect class="fut" x="${x}" y="${H - 3}" width="${bw - 10}" height="3" rx="1.5"/>`
+      : `<rect class="${i === wi ? "cur" : ""}" x="${x}" y="${y(p)}" width="${bw - 10}" height="${Math.max(2, H - y(p))}" rx="3"><title>Woche ${i + 1}: ${r1(p)} Punkte</title></rect>`;
+    s += `<text x="${x + (bw - 10) / 2}" y="${H + 14}" text-anchor="middle">${i + 1}</text>`;
+  }
+  return s + "</svg>";
+}
+
+function fitnessState(w) {
+  const n = w.length, cur = w[n - 1], ctl = cur.ctl, atl = cur.atl, tsb = ctl - atl;
+  const ago = w[Math.max(0, n - 8)], dCtl = ctl - ago.ctl, atlRatio = ago.atl ? atl / ago.atl : 1;
+  const peak = Math.max(...w.slice(-28).map(d => d.ctl));
+  if (tsb < -30) return ["Übertraining", "#c0392b", "Deine Ermüdung ist sehr hoch. Plane ein paar lockere oder freie Tage ein."];
+  if (tsb >= 5 && tsb <= 25 && ctl >= peak * 0.9) return ["Topform", "#1f8a5b", "Du bist frisch und hast deine Fitness gehalten. Gute Zeit für einen harten Tag."];
+  if (atlRatio <= 0.8 && tsb < 25) return ["Erholung", "#2b6cb0", "Deine Kurzzeit-Belastung ist deutlich gesunken. Dein Körper erholt sich."];
+  if (tsb > 25 || (dCtl <= -2 && tsb > -10)) return ["Formabbau", "#d97706", "Du trainierst weniger, als deine Fitness trägt. Sie sinkt gerade."];
+  if (tsb < -10 || dCtl >= 1.5) return ["Formaufbau", "#2b6cb0", "Du setzt genug Reiz, damit deine Fitness wächst."];
+  return ["Formerhaltung", "#5a6a7e", "Belastung und Erholung sind im Gleichgewicht. Deine Fitness bleibt stabil."];
+}
+
+function fitChart(dates, series) {
+  const W = 600, H = 130, n = dates.length, all = series.flatMap(s => s.v);
+  const lo = Math.min(0, ...all), hi = Math.max(1, ...all);
+  const x = i => n > 1 ? i / (n - 1) * W : 0, y = v => H - (v - lo) / (hi - lo) * H;
+  const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
+  let s = `<svg viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="${series.map(e => e.name).join(", ")}">`;
+  if (lo < 0) s += `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#d3dce5" stroke-width="1.5"/>`;
+  series.forEach(e => s += `<polyline fill="none" stroke="${e.c}" stroke-width="2.5" stroke-linejoin="round" points="${e.v.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ")}"/>`);
+  return s + `<text x="0" y="${H + 14}">${fmt(dates[0])}</text><text x="${W}" y="${H + 14}" text-anchor="end">${fmt(dates[n - 1])}</text></svg>`;
+}
+
+function fitnessCard(w) {
+  if (!wellness.length) return `<h3>Fitness</h3><p class="muted">Noch keine Fitnessdaten. Gleiche dich mit Intervals.icu ab. Dort braucht es Aktivitäten mit Trainingsbelastung.</p>`;
+  const cur = wellness[wellness.length - 1], ctl = cur.ctl, atl = cur.atl, tsb = ctl - atl;
+  const [state, color, text] = fitnessState(wellness);
+  const dates = wellness.map(d => String(d.id).slice(0, 10)), r0 = Math.round;
+  const ramp = ctl - wellness[Math.max(0, wellness.length - 8)].ctl;
+  const sign = v => (v > 0 ? "+" : "") + r0(v);
+  return `<h3>Deine Fitness</h3><p class="muted" style="margin:0">Nur für dich sichtbar und nicht Teil der Wertung. Stand: ${new Date(dates[dates.length - 1] + "T00:00:00").toLocaleDateString("de-DE")}</p>
+    <div class="fstate" style="border-color:${color}"><b style="color:${color}">${state}</b><span>${text}</span></div>
+    ${ramp > RAMP_WARN ? `<p class="notice" style="margin:0 0 12px">⚠️ Deine Rampe ist mit ${sign(ramp)} hoch. Mehr Belastung steigert den Bonus, aber plane Erholung ein.</p>` : ""}
+    <div class="stats">
+      <div class="stat"><span class="num">${Math.min(100, r0(ctl / FITNESS_CTL_REF * 100))}</span><span class="l">Fitness-Score (0–100)</span></div>
+      <div class="stat"><span class="num">${r0(ctl * 7)}</span><span class="l">Trainingskapazität (TSS/Woche)${w ? `, diese Woche ${w.tss}` : ""}</span></div>
+      <div class="stat"><span class="num">${r0(ctl)}</span><span class="l">Langzeit-Belastung (CTL)</span></div>
+      <div class="stat"><span class="num">${r0(atl)}</span><span class="l">Kurzzeit-Belastung (ATL)</span></div>
+      <div class="stat"><span class="num">${sign(tsb)}</span><span class="l">Form (CTL minus ATL)</span></div>
+      <div class="stat"><span class="num">${sign(ramp)}</span><span class="l">Rampe (CTL-Änderung in 7 Tagen)</span></div></div>
+    <p class="leg"><span><i style="background:#2b6cb0"></i>Langzeit-Belastung</span><span><i style="background:#d97706"></i>Kurzzeit-Belastung</span></p>
+    ${fitChart(dates, [{ name: "Langzeit-Belastung", c: "#2b6cb0", v: wellness.map(d => d.ctl) }, { name: "Kurzzeit-Belastung", c: "#d97706", v: wellness.map(d => d.atl) }])}
+    <p class="muted" style="margin:12px 0 4px">Form: über 0 bist du frisch, unter 0 ermüdet.</p>
+    ${fitChart(dates, [{ name: "Form", c: "#0f1e33", v: wellness.map(d => d.ctl - d.atl) }])}`;
+}
+
+function wkgCard(r, me) {
+  const wkg = me ? ftpInfo.wkg : Number(r.wkg || 0);
+  if (!wkg) return me ? `<h3>Watt pro Kilogramm</h3><p class="muted">Trage unter „Intervals.icu“ Gewicht und FTP ein oder lass sie aus Intervals.icu lesen. Dann erscheint hier dein Rang.</p>` : "";
+  const t = tierOf(wkg), nxt = TIERS.find(x => x[0] > wkg);
+  return `<h3>Watt pro Kilogramm</h3>
+    <div class="fstate tierbox" style="border-color:var(--jersey)"><span class="medal" aria-hidden="true">${t[2]}</span><div><b>${t[1]}</b><span>${wkg.toFixed(2)} W/kg${me && ftpInfo.ftp ? ` (${ftpInfo.ftp} W bei ${ftpInfo.kg} kg, FTP ${ftpInfo.src})` : ""}.
+    ${nxt ? `Noch ${(nxt[0] - wkg).toFixed(2)} W/kg bis ${nxt[2]} ${nxt[1]}.` : "Höchste Stufe erreicht!"}</span></div></div>
+    <div class="tiers">${[TIER0, ...TIERS].map(x => `<span class="tier ${wkg >= x[0] ? "got" : ""}" title="${x[1]}, ab ${x[0]} W/kg"><i>${x[2]}</i>${x[0] ? x[0].toFixed(1) : "&lt;1"}</span>`).join("")}</div>`;
+}
+
 function profile(r, rank, me) {
   const weeks = r.weeks || [], w = weeks[wi];
-  const name = esc(r.display_name || "Teilnehmer");
+  const name = esc(r.display_name || "Teilnehmer"), st = streakNow(weeks);
   let h = `<div class="ph"><span class="av">${esc(ini(r.display_name))}</span><div><h2>${name}</h2>
-    <span class="muted">Platz ${rank} · ${Number(r.effort_points || 0).toFixed(1)} Punkte · ${Math.round(r.team_hours || 0)} h Training</span></div></div>`;
+    <span class="muted">Platz ${rank} · ${Number(r.total || 0).toFixed(1)} Punkte · ${Math.round(r.hours ?? r.team_hours ?? 0)} h Training${st >= 2 ? ` · 🔥 ${st} Wochen Serie` : ""}${r.crowns ? ` · 👑 ${r.crowns}` : ""}</span></div></div>`;
+  if (me) { const g = gapHtml(rows.findIndex(x => x.user_id === r.user_id)); if (g) h += `<div class="fstate gapbox">${g}</div>`; }
+  if (r.user_id) h += rxHtml(r);
+  h += wkgCard(r, me);
   if (!w) return h + `<p class="muted" style="margin-top:18px">${me ? "Gleiche dich mit Intervals.icu ab, damit hier deine Woche erscheint." : "Noch keine Trainingsdaten synchronisiert."}</p>`;
   const done = tasksDone(w);
   h += `<h3>Diese Woche</h3><div class="stats">
@@ -384,20 +747,31 @@ function profile(r, rank, me) {
     <div class="stat"><span class="num">${Math.floor(w.minutes / 60)}:${String(w.minutes % 60).padStart(2, "0")}</span><span class="l">Stunden</span></div>
     <div class="stat"><span class="num">${w.elevation}</span><span class="l">Höhenmeter</span></div></div>
     <h3>Wochenaufgaben</h3><ul class="tasks">${TASKS.map((t, i) =>
-      `<li class="${done[i] ? "done" : ""}"><span class="ck">${done[i] ? "✓" : ""}</span>${t}<b>+1 Punkt</b></li>`).join("")}</ul>
+      `<li class="${done[i] ? "done" : ""}"><span class="ck">${done[i] ? "✓" : ""}</span>${t}<b>+5 Punkte</b></li>`).join("")}</ul>
     <h3>Trainingskurve</h3><p class="muted" style="margin:0 0 8px">TSS pro Woche, die gelbe Linie ist das Wochenziel.</p>${chart(weeks)}`;
+  const sc = score(weeks);
+  h += `<h3>Punkte pro Woche</h3><p class="muted" style="margin:0 0 8px">Grundwertung bis 100 pro Woche (gestrichelte Linie), Bonus darüber.</p>${pointsChart(weeks)}`;
+  const parts = [...sc.parts]; if (r.crowns) parts.push([`Wochensieger-Bonus (👑 ×${r.crowns})`, CROWN_BONUS * r.crowns, null]);
+  h += `<h3>Punkte im Detail</h3><p class="muted" style="margin:0 0 6px">Diese Woche ${r1(sc.week)} Punkte, davon ${sc.weekBonus} Bonus. Insgesamt ${r1(r.total ?? sc.effort)}. Rechts steht, was bisher möglich war.</p><ul class="acts">${parts.map(p =>
+    `<li><span style="min-width:200px;color:inherit">${p[0]}</span><span>${p[2] == null ? "+" + r1(p[1]) : r1(p[1]) + " / " + p[2]}</span></li>`).join("")}</ul>`;
+  h += recordsHtml(r);
+  const got = earned(r).map(b => b[1]);
+  h += `<h3>Abzeichen (${got.length} von ${BADGES.length})</h3><div class="tiers">${BADGES.map(b =>
+    `<span class="tier bd2 ${got.includes(b[1]) ? "got" : ""}" title="${esc(b[2])}"><i>${b[0]}</i>${b[1]}<small>${b[2]}</small></span>`).join("")}</div>`;
+  if (me) h += fitnessCard(w);
   if (me && activities.length) {
     h += `<h3>Letzte Workouts</h3><ul class="acts">` + [...activities].sort((a, b) => actDate(b) - actDate(a)).slice(0, 8).map(a =>
       `<li><span>${actDate(a).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })}</span><span>${esc(a.name || a.type || "Aktivität")}</span><span>${Math.round(actMin(a))} min · ${Math.round(actTss(a))} TSS</span></li>`).join("") + "</ul>";
   }
-  return h;
+  return acc(h);
 }
 
 function renderMine() {
   if (!user) return;
   const i = rows.findIndex(r => r.user_id === user.id);
-  const row = i >= 0 ? rows[i] : { display_name: myName(), effort_points: 0, team_hours: 0, weeks: [] };
-  $("mineBody").innerHTML = profile(row, i >= 0 ? i + 1 : "–", true);
+  const row = i >= 0 ? rows[i] : { user_id: user.id, display_name: myName(), effort_points: 0, total: 0, hours: 0, team_hours: 0, weeks: [] };
+  if (myWeeks) row.weeks = myWeeks;
+  $("mineBody").innerHTML = recapHtml(row) + profile(row, i >= 0 ? i + 1 : "–", true);
 }
 </script>
 </body>
