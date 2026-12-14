@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winterchallenge</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0b1020; --panel:#141d33; --panel2:#1c2944;
+      --text:#eef3ff; --muted:#aab6cc; --line:#2a3855;
+      --accent:#67e8c0; --warn:#ffd166; --red:#ff8181;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,sans-serif }
+    header { padding:20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap }
+    main { max-width:1100px; margin:24px auto; padding:0 18px }
+    h1,h2,h3 { line-height:1.2 } h1 { margin:0; font-size:1.4rem } h2 { margin-top:0 }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px }
+    .metric { font-size:1.65rem; font-weight:750 } .muted { color:var(--muted) }
+    button,input { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:9px }
+    input { display:block; width:100%; color:var(--text); background:#0c1426; margin:5px 0 12px }
+    button { color:var(--text); background:var(--panel2); cursor:pointer }
+    button:hover { border-color:var(--accent) }
+    .primary { color:#071b16; background:var(--accent); border-color:var(--accent); font-weight:700 }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 }
+    .tab.active { color:#071b16; background:var(--accent) }
+    .hidden { display:none!important }
+    .status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere }
+    .notice { color:var(--warn); font-size:.92rem }
+    table { width:100%; border-collapse:collapse; margin-top:10px }
+    th,td { text-align:left; border-bottom:1px solid var(--line); padding:10px 7px }
+    th { color:var(--muted) }
+    label { display:block; color:var(--muted) }
+    .task { display:block; padding:7px 0 }
+    .task input { display:inline-block; width:auto; margin:0 8px 0 0 }
+    @media(max-width:600px) { th:nth-child(3),td:nth-child(3) { display:none } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🚴 Winterchallenge</h1>
+  <div id="accountStatus" class="muted">Nicht angemeldet</div>
+</header>
+
+<main>
+  <section id="setup" class="card">
+    <h2>Supabase verbinden</h2>
+    <p class="muted">Lege zuerst die Tabellen mit dem SQL weiter unten an. Hier kommen Projekt-URL und der anon public key hinein.</p>
+    <label>Supabase Project URL<input id="sbUrl" placeholder="https://projekt.supabase.co"></label>
+    <label>Supabase anon public key<input id="sbKey" placeholder="anon public key"></label>
+    <button class="primary" id="saveConfig">Verbinden</button>
+    <p class="notice">Nie den service_role-Schlüssel in eine Website eintragen.</p>
+    <div id="setupMsg" class="status"></div>
+  </section>
+
+  <section id="login" class="card hidden">
+    <h2>Konto</h2>
+    <label>Anzeigename<input id="displayName" placeholder="Name in der Rangliste"></label>
+    <label>E-Mail<input id="email" type="email" autocomplete="email"></label>
+    <label>Passwort<input id="password" type="password" autocomplete="current-password"></label>
+    <div class="tabs">
+      <button class="primary" id="register">Konto erstellen</button>
+      <button id="loginBtn">Anmelden</button>
+      <button id="logout" class="hidden">Abmelden</button>
+    </div>
+    <div id="authMsg" class="status"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <nav class="tabs">
+      <button class="tab active" data-page="rank">Rangliste</button>
+      <button class="tab" data-page="workouts">Meine Workouts</button>
+      <button class="tab" data-page="tasks">Wochenaufgaben</button>
+      <button class="tab" data-page="connect">Intervals.icu</button>
+    </nav>
+
+    <section class="card page" id="rank">
+      <h2>Rangliste</h2>
+      <p class="muted">Einsatzpunkte zählen für die Rangfolge. W/kg-Abzeichen sind davon unabhängig.</p>
+      <div class="grid">
+        <div class="card"><div class="muted">Gemeinsame Trainingszeit</div><div class="metric" id="teamHours">0 h</div></div>
+        <div class="card"><div class="muted">Deine Einsatzpunkte</div><div class="metric" id="myScore">—</div></div>
+      </div>
+      <button id="refresh">Rangliste aktualisieren</button>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>#</th><th>Name</th><th>Punkte</th><th>W/kg-Abzeichen</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4">Noch keine Rangliste geladen.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="card page hidden" id="workouts">
+      <h2>Meine Workouts</h2>
+      <p class="muted">Aktivitäten werden beim Synchronisieren der letzten 15 Wochen geladen.</p>
+      <div class="grid">
+        <div class="card"><div class="muted">TSS diese Woche</div><div class="metric" id="tss">—</div></div>
+        <div class="card"><div class="muted">Trainingstage</div><div class="metric" id="days">—</div></div>
+        <div class="card"><div class="muted">Trainingszeit</div><div class="metric" id="minutes">—</div></div>
+        <div class="card"><div class="muted">Höhenmeter</div><div class="metric" id="elevation">—</div></div>
+      </div>
+      <button class="primary" id="sync">Intervals.icu-Daten synchronisieren</button>
+      <div id="syncMsg" class="status"></div>
+      <p class="notice">Diese erste Version zeigt Wochenwerte. Detaillierte Wahoo-ähnliche Workout-Kurven sind noch nicht enthalten.</p>
+    </section>
+
+    <section class="card page hidden" id="tasks">
+      <h2>Wochenaufgaben</h2>
+      <p class="muted">Jede Aufgabe gibt 1 Bonuspunkt, höchstens 3 pro Woche. Aufgaben sind freiwillig.</p>
+      <label class="task"><input type="checkbox" class="weeklyTask">Eine Ausfahrt von mindestens 60 Minuten</label>
+      <label class="task"><input type="checkbox" class="weeklyTask">An drei verschiedenen Tagen trainiert</label>
+      <label class="task"><input type="checkbox" class="weeklyTask">Eine lockere Erholungseinheit absolviert</label>
+      <label class="task"><input type="checkbox" class="weeklyTask">Bei einer Gruppenfahrt mitgemacht</label>
+      <button id="saveTasks">Aufgaben speichern</button>
+      <div id="taskMsg" class="status"></div>
+    </section>
+
+    <section class="card page hidden" id="connect">
+      <h2>Intervals.icu verbinden</h2>
+      <p>In Intervals.icu findest du deine Athleten-ID und deinen API-Schlüssel in den Entwicklereinstellungen.</p>
+      <label>Athleten-ID<input id="athleteId" placeholder="z. B. i123456"></label>
+      <label>API-Schlüssel<input id="apiKey" type="password" autocomplete="off"></label>
+      <p class="notice">Der Schlüssel bleibt nur im Arbeitsspeicher dieser geöffneten Seite. Beim Neuladen musst du ihn erneut eingeben. Teile ihn nicht.</p>
+      <button class="primary" id="saveAthlete">Athleten-ID merken</button>
+      <div id="connectMsg" class="status"></div>
+    </section>
+  </section>
+</main>
+
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+  // Challenge-Regeln anpassen:
+  const CHALLENGE_START = "2026-12-14";
+  const WEEKS = 15;
+  const WEEKLY_TSS_TARGET = 250;
+  const FULL_WEEK_DAYS = 3;
+  const DAILY_TSS_MIN = 20;
+  const FULL_CONSISTENCY_WEEKS = 12;
+
+  // Einsatzpunkte: maximal 100. Die 10 Comeback-Punkte werden nicht automatisch
+  // vergeben, bis eine genaue Comeback-Regel festgelegt ist.
+  const POINTS = { consistency: 30, tss: 25, time: 20, tasks: 15, comeback: 10 };
+
+  let sb = null, user = null, apiKeyMemory = "";
+  let activities = [];
+
+  const $ = id => document.getElementById(id);
+  const savedConfig = JSON.parse(localStorage.getItem("wc_config") || "null");
+
+  if (savedConfig?.url && savedConfig?.key) initialize(savedConfig.url, savedConfig.key);
+
+  $("saveConfig").onclick = () => {
+    const url = $("sbUrl").value.trim(), key = $("sbKey").value.trim();
+    if (!url || !key) return $("setupMsg").textContent = "Bitte beide Werte eintragen.";
+    localStorage.setItem("wc_config", JSON.stringify({url, key}));
+    initialize(url, key);
+  };
+
+  async function initialize(url, key) {
+    sb = createClient(url, key);
+    $("setup").classList.add("hidden");
+    $("login").classList.remove("hidden");
+    const { data } = await sb.auth.getSession();
+    user = data.session?.user || null;
+    await showAccount();
+    sb.auth.onAuthStateChange((_event, session) => {
+      user = session?.user || null;
+      showAccount();
+    });
+  }
+
+  async function showAccount() {
+    $("accountStatus").textContent = user ? (user.email || "Angemeldet") : "Nicht angemeldet";
+    $("logout").classList.toggle("hidden", !user);
+    $("dashboard").classList.toggle("hidden", !user);
+    if (user) {
+      $("login").classList.remove("hidden");
+      $("loginBtn").classList.add("hidden");
+      $("register").classList.add("hidden");
+      await loadTasks();
+      await loadRanking();
+    } else {
+      $("login").classList.remove("hidden");
+      $("loginBtn").classList.remove("hidden");
+      $("register").classList.remove("hidden");
+    }
+  }
+
+  $("register").onclick = async () => {
+    const name = $("displayName").value.trim();
+    const { error } = await sb.auth.signUp({
+      email: $("email").value.trim(), password: $("password").value,
+      options: { data: { display_name: name } }
+    });
+    $("authMsg").textContent = error ? error.message : "Registrierung gesendet. Falls E-Mail-Bestätigung aktiv ist, bestätige zuerst deine Adresse.";
+  };
+
+  $("loginBtn").onclick = async () => {
+    const { error } = await sb.auth.signInWithPassword({
+      email: $("email").value.trim(), password: $("password").value
+    });
+    $("authMsg").textContent = error ? error.message : "Angemeldet.";
+  };
+
+  $("logout").onclick = async () => {
+    apiKeyMemory = "";
+    await sb.auth.signOut();
+  };
+
+  document.querySelectorAll(".tab").forEach(btn => btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".page").forEach(x => x.classList.add("hidden"));
+    $(btn.dataset.page).classList.remove("hidden");
+  });
+
+  $("saveAthlete").onclick = () => {
+    const id = $("athleteId").value.trim();
+    apiKeyMemory = $("apiKey").value.trim();
+    if (!id || !apiKeyMemory) return $("connectMsg").textContent = "Bitte Athleten-ID und API-Schlüssel eintragen.";
+    sessionStorage.setItem("wc_athlete_id", id);
+    $("connectMsg").textContent = "Athleten-ID gemerkt. API-Schlüssel bleibt nur bis zum Neuladen im Speicher.";
+  };
+
+  function weekStart(date) {
+    const d = new Date(date);
+    d.setHours(0,0,0,0);
+    const day = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - day);
+    return d;
+  }
+  const isoDay = d => d.toISOString().slice(0,10);
+  const monday = weekStart(new Date());
+  const challengeStart = weekStart(new Date(CHALLENGE_START + "T00:00:00"));
+  const weekIndex = Math.floor((monday - challengeStart) / 604800000);
+
+  $("sync").onclick = async () => {
+    const athlete = $("athleteId").value.trim() || sessionStorage.getItem("wc_athlete_id");
+    const token = apiKeyMemory || $("apiKey").value.trim();
+    if (!athlete || !token) {
+      $("syncMsg").textContent = "Zuerst Athleten-ID und API-Schlüssel im Tab Intervals.icu eintragen.";
+      return;
+    }
+    $("syncMsg").textContent = "Lade Aktivitäten …";
+    const start = isoDay(challengeStart);
+    const end = isoDay(new Date());
+    try {
+      const auth = btoa("API_KEY:" + token);
+      const url = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athlete)}/activities?oldest=${start}&newest=${end}`;
+      const res = await fetch(url, { headers: { Authorization: "Basic " + auth } });
+      if (!res.ok) throw new Error("Intervals.icu antwortete mit HTTP " + res.status);
+      activities = await res.json();
+      if (!Array.isArray(activities)) throw new Error("Unerwartetes API-Format.");
+      renderWeek();
+      await saveScores();
+      $("syncMsg").textContent = `Fertig: ${activities.length} Aktivitäten geladen und Wochenwerte gespeichert.`;
+    } catch (e) {
+      $("syncMsg").textContent = "Abruf fehlgeschlagen: " + e.message + ". Prüfe ID, API-Schlüssel und Browser-CORS.";
+    }
+  };
+
+  function activityDate(a) {
+    return new Date(a.start_date_local || a.start_date || a.startDate);
+  }
+  function activityTss(a) {
+    return Number(a.icu_training_load ?? a.training_load ?? a.tss ?? 0);
+  }
+  function activityMinutes(a) {
+    return Number(a.moving_time ?? a.elapsed_time ?? 0) / 60;
+  }
+  function activityElevation(a) {
+    return Number(a.total_elevation_gain ?? a.elevation_gain ?? 0);
+  }
+  function weekStats(idx) {
+    const start = new Date(challengeStart.getTime() + idx * 604800000);
+    const end = new Date(start.getTime() + 604800000);
+    const acts = activities.filter(a => activityDate(a) >= start && activityDate(a) < end);
+    const days = new Set(acts.filter(a => activityTss(a) >= DAILY_TSS_MIN)
+      .map(a => isoDay(activityDate(a)))).size;
+    return {
+      tss: acts.reduce((n,a) => n + activityTss(a), 0),
+      minutes: acts.reduce((n,a) => n + activityMinutes(a), 0),
+      elevation: acts.reduce((n,a) => n + activityElevation(a), 0),
+      days, acts
+    };
+  }
+
+  function renderWeek() {
+    const s = weekStats(Math.max(0, weekIndex));
+    $("tss").textContent = Math.round(s.tss);
+    $("days").textContent = s.days;
+    $("minutes").textContent = Math.round(s.minutes) + " min";
+    $("elevation").textContent = Math.round(s.elevation) + " m";
+  }
+
+  $("saveTasks").onclick = async () => {
+    const count = Math.min(3, [...document.querySelectorAll(".weeklyTask")].filter(x => x.checked).length);
+    const week = Math.max(0, weekIndex);
+    const { error } = await sb.from("weekly_tasks").upsert({
+      user_id: user.id, week_number: week, task_points: count
+    }, { onConflict: "user_id,week_number" });
+    $("taskMsg").textContent = error ? error.message : `${count} Aufgabenpunkte gespeichert.`;
+    await saveScores();
+  };
+
+  async function loadTasks() {
+    const { data } = await sb.from("weekly_tasks").select("task_points")
+      .eq("user_id", user.id).eq("week_number", Math.max(0, weekIndex)).maybeSingle();
+    const boxes = [...document.querySelectorAll(".weeklyTask")];
+    boxes.forEach((b,i) => b.checked = i < Number(data?.task_points || 0));
+  }
+
+  async function saveScores() {
+    if (!user) return;
+    let fullWeeks = 0, tssPoints = 0, timePoints = 0, taskPoints = 0, totalHours = 0;
+    for (let i=0; i<Math.min(WEEKS, Math.max(0, weekIndex+1)); i++) {
+      const s = weekStats(i);
+      if (s.days >= FULL_WEEK_DAYS) fullWeeks++;
+      tssPoints += Math.min(1, s.tss / WEEKLY_TSS_TARGET);
+      timePoints += Math.min(1, s.minutes / 300);
+      totalHours += s.minutes / 60;
+    }
+    const { data: taskRows } = await sb.from("weekly_tasks").select("task_points").eq("user_id", user.id);
+    taskPoints = (taskRows || []).reduce((n,r) => n + Number(r.task_points || 0), 0);
+    const completedWeeks = Math.min(WEEKS, Math.max(1, weekIndex+1));
+    const consistency = Math.min(POINTS.consistency, fullWeeks / FULL_CONSISTENCY_WEEKS * POINTS.consistency);
+    const tssScore = Math.min(POINTS.tss, tssPoints / completedWeeks * POINTS.tss);
+    const timeScore = Math.min(POINTS.time, timePoints / completedWeeks * POINTS.time);
+    const taskScore = Math.min(POINTS.tasks, taskPoints);
+    const effort = Math.round((consistency + tssScore + timeScore + taskScore) * 10) / 10;
+    const display = user.user_metadata?.display_name || user.email?.split("@")[0] || "Teilnehmer";
+
+    const { error } = await sb.from("challenge_scores").upsert({
+      user_id: user.id, display_name: display, effort_points: effort,
+      team_hours: Math.round(totalHours * 10) / 10,
+      wkg_badge: null, updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+    if (error) $("syncMsg").textContent = "Werte geladen, aber Speichern fehlgeschlagen: " + error.message;
+    $("myScore").textContent = effort.toFixed(1);
+    await loadRanking();
+  }
+
+  async function loadRanking() {
+    if (!sb || !user) return;
+    const { data, error } = await sb.from("challenge_scores")
+      .select("user_id,display_name,effort_points,team_hours,wkg_badge")
+      .order("effort_points", { ascending:false });
+    if (error) {
+      $("rows").innerHTML = `<tr><td colspan="4">${escapeHtml(error.message)}</td></tr>`;
+      return;
+    }
+    const arr = data || [];
+    $("rows").innerHTML = arr.length ? arr.map((r,i) =>
+      `<tr><td>${i+1}</td><td>${escapeHtml(r.display_name || "Teilnehmer")}</td>
+       <td>${Number(r.effort_points || 0).toFixed(1)}</td>
+       <td>${escapeHtml(r.wkg_badge || "—")}</td></tr>`).join("")
+      : '<tr><td colspan="4">Noch keine Teilnehmerwerte.</td></tr>';
+    $("teamHours").textContent = arr.reduce((n,r)=>n+Number(r.team_hours||0),0).toFixed(0) + " h";
+    const mine = arr.find(r=>r.user_id===user.id);
+    $("myScore").textContent = mine ? Number(mine.effort_points).toFixed(1) : "—";
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+  }
+
+  if (sessionStorage.getItem("wc_athlete_id"))
+    $("athleteId").value = sessionStorage.getItem("wc_athlete_id");
+</script>
+</body>
+</html>
